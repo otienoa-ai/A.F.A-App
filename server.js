@@ -1,4 +1,14 @@
+import 'dotenv/config';
+
 import express from 'express';
+
+const app = express();
+
+const API_KEY = process.env.ANTHROPIC_API_KEY;
+
+if (!API_KEY) {
+  throw new Error("Claude API-Schlüssel fehlt!");
+}import express from 'express';
 
 const app = express();
 app.use(express.json({limit:'12mb'}));
