@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07131f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="A.F.A.">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<title>A.F.A. — J.A.R.V.I.S. Prototype</title>
+<meta name="claude:search" content="A.F.A. ist ein persönlicher Sprachassistent im Stil von J.A.R.V.I.S. Man schreibt oder spricht mit ihm und kann ihm ein Kamerabild zeigen. Dunkle Oberfläche in Cyan.">
+<style>
+:root{--bg:#07131f;--panel:#0c1d2b;--panel2:#10283a;--line:#24516a;--cyan:#62e7f5;--blue:#2f9fca;--mint:#83f3c7;--text:#eaf8fc;--muted:#91adbb;--amber:#f4c879}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#17445a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer;color:inherit}.shell{max-width:1440px;margin:auto;min-height:100vh;padding:18px;display:grid;grid-template-rows:auto 1fr auto;gap:14px}
+header{display:flex;align-items:center;justify-content:space-between;padding:8px 4px 16px;border-bottom:1px solid #24516a88;gap:12px}.brand{display:flex;align-items:center;gap:12px}.mark{width:44px;height:44px;border:1px solid var(--cyan);border-radius:50%;display:grid;place-items:center;color:var(--cyan);font-weight:800;box-shadow:0 0 22px #62e7f544,inset 0 0 15px #62e7f522;letter-spacing:-2px}.brand h1{font-size:20px;letter-spacing:5px;margin:0}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--muted);text-transform:uppercase}.headright{display:flex;align-items:center;gap:10px}.live{font-size:11px;color:var(--mint);letter-spacing:1px;display:flex;align-items:center;gap:7px}.live:before{content:"";width:7px;height:7px;background:var(--mint);border-radius:50%;box-shadow:0 0 10px var(--mint)}.pill,.ghost{border:1px solid var(--line);background:#0d2636;border-radius:10px;padding:8px 11px;color:var(--cyan);font-size:12px}
+main{display:grid;grid-template-columns:270px minmax(0,1fr);gap:14px;min-height:0}.left{display:flex;flex-direction:column;gap:12px}.panel{background:linear-gradient(145deg,#102638ed,#091925f5);border:1px solid #24516a99;border-radius:16px;box-shadow:0 15px 40px #0005}.core{padding:18px;text-align:center;overflow:hidden}.orb{width:142px;height:142px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;position:relative;background:radial-gradient(circle,#174358 0,#0a1c2a 57%,transparent 59%);filter:drop-shadow(0 0 16px #62e7f555)}.orb:before,.orb:after{content:"";position:absolute;inset:5px;border:1px solid #62e7f5aa;border-radius:50%;animation:spin 15s linear infinite}.orb:after{inset:17px;border-style:dashed;border-color:#2f9fca;animation:spin 22s linear infinite reverse}.corelight{width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d1ffff,#43bad0 38%,#0b3145 76%);box-shadow:0 0 28px #62e7f5aa}.orb.thinking .corelight{animation:pulse .7s ease-in-out infinite alternate}.corelabel{font-size:11px;letter-spacing:2px;color:var(--cyan)}.corestatus{font-size:12px;color:var(--muted);margin-top:5px}.block{padding:14px}.block h2{font-size:10px;letter-spacing:2px;color:var(--muted);font-weight:600;margin:0 0 10px}.row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #24516a44;font-size:12px}.row:last-child{border:0}.row b{color:var(--cyan);font-weight:500}.modes{display:grid;gap:7px}.mode{padding:10px;border:1px solid #24516a88;background:#0a1b28;border-radius:10px;display:flex;align-items:center;justify-content:space-between;text-align:left}.mode strong{font-size:12px;display:block}.mode small{color:var(--muted);font-size:10px}.mode em{font-size:10px;color:var(--mint);font-style:normal}.mode.active{border-color:var(--cyan);background:#123247}.shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:7px}.shortcuts button{background:#0a1b28;border:1px solid #24516a88;border-radius:9px;padding:9px 7px;text-align:left;font-size:11px;color:#c9e8f1}.chat{min-height:560px;display:grid;grid-template-rows:auto 1fr auto;overflow:hidden}.chathead{display:flex;justify-content:space-between;align-items:center;padding:13px 16px;border-bottom:1px solid #24516a88}.chathead strong{font-size:11px;letter-spacing:2px}.chathead span{font-size:10px;color:var(--muted)}.messages{overflow:auto;padding:20px;display:flex;flex-direction:column;gap:12px;min-height:0}.welcome{margin:auto;max-width:520px;text-align:center;padding:25px;color:var(--muted)}.welcome .glyph{font-size:32px;color:var(--cyan)}.welcome h2{color:var(--text);font-size:21px;letter-spacing:1px;margin:8px 0}.welcome p{font-size:13px}.message{max-width:min(780px,88%);padding:12px 15px;border:1px solid #24516a99;border-radius:14px;background:#102638e8;white-space:pre-wrap;overflow-wrap:anywhere}.message.user{align-self:flex-end;background:linear-gradient(135deg,#11516a,#12364a);border-color:#2f9fca}.message.assistant{align-self:flex-start}.who{font-size:9px;letter-spacing:2px;color:var(--cyan);margin-bottom:5px}.user .who{text-align:right;color:#c3f5fc}.composer{border-top:1px solid #24516a88;padding:12px;display:flex;gap:8px}.composer input{flex:1;min-width:0;background:#071722;border:1px solid var(--line);border-radius:12px;padding:13px;color:var(--text);outline:none}.composer input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #62e7f51b}.send{border:1px solid var(--cyan);border-radius:12px;background:var(--cyan);color:#06202a;font-weight:700;padding:11px 17px}.send:disabled{opacity:.5}.foot{display:flex;justify-content:space-between;align-items:center;color:#648594;font-size:10px;padding:0 4px}.foot strong{color:var(--amber);font-weight:500}.toast{position:fixed;bottom:75px;left:50%;transform:translateX(-50%);background:#183447;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:12px;box-shadow:0 10px 30px #0008;z-index:5;max-width:90vw}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{to{transform:scale(1.17);filter:brightness(1.3)}}
+@media(max-width:780px){.shell{padding:10px;gap:9px}main{grid-template-columns:1fr;grid-template-rows:auto minmax(420px,1fr);gap:9px}.left{display:grid;grid-template-columns:1fr 1fr;gap:8px}.core{padding:9px}.orb{width:65px;height:65px;margin-bottom:3px}.corelight{width:28px;height:28px}.corelabel{font-size:9px}.corestatus{font-size:10px}.block{padding:10px}.block h2{margin-bottom:5px}.row{font-size:10px;padding:3px 0}.modes{gap:5px}.mode{padding:7px}.mode strong{font-size:10px}.mode small{font-size:9px}.shortcuts{gap:5px}.shortcuts button{font-size:10px;padding:7px}.chat{min-height:0}.messages{padding:12px}.message{max-width:95%}.brand h1{font-size:17px}.eyebrow{font-size:8px}.mark{width:38px;height:38px}.shell header{padding-bottom:10px}.foot{font-size:9px}.composer{padding:8px}.composer input{padding:11px}.send{padding:10px 12px}}
+
+.cameraModal{display:none;position:fixed;inset:0;z-index:20;background:#020911dd;backdrop-filter:blur(8px);padding:18px;align-items:center;justify-content:center}
+.cameraModal.open{display:flex}#holo{position:absolute;left:8px;right:8px;bottom:8px;max-height:35%;overflow:auto;padding:12px;border:1px solid #62e7f5;border-radius:12px;background:#06283a99;color:#d9fbff;text-shadow:0 0 6px #000;box-shadow:0 0 24px #62e7f566,inset 0 0 30px #62e7f533;white-space:pre-wrap;font-size:13px}#holo a{display:block;margin-top:8px;color:#62e7f5}.toast{z-index:30!important}.cameraCard{width:min(720px,100%);padding:14px;max-height:92vh;overflow:auto}
+.cameraTop,.cameraActions{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.cameraTop strong{font-size:12px;letter-spacing:2px;color:var(--cyan)}
+.cameraCard video,.cameraCard img{display:block;width:100%;max-height:55vh;object-fit:contain;background:#02070c;border:1px solid var(--line);border-radius:12px}
+.cameraCard p{font-size:11px;color:var(--muted);margin:10px 2px 2px}
+@media(max-width:780px){.cameraModal{padding:9px}.cameraCard{padding:10px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}}
+.panel{border-radius:6px;border-color:#62e7f566}.mode,.pill,.ghost,.send,.composer input,.message,.shortcuts button{border-radius:4px}
+</style>
+</head>
+<body>
+<div class="shell">
+<header>
+ <div class="brand"><div class="mark">A·</div><div><h1>A.F.A.</h1><div class="eyebrow">Advanced personal assistant · J.A.R.V.I.S. personality</div></div></div>
+ <div class="headright"><div class="live" id="live">CLOUD-KI</div><button class="pill" id="voiceToggle">◖)) Stimme: AN</button></div>
+</header>
+<main>
+ <aside class="left">
+  <section class="panel core"><div class="orb" id="orb"><div class="corelight"></div></div><div class="corelabel">A.F.A. CORE</div><div class="corestatus" id="coreStatus">Alle Systeme bereit</div></section>
+  <section class="panel block"><h2>INTELLIGENZ-MODUS</h2><div class="modes"><button class="mode active" data-mode="auto"><span><strong>Automatisch</strong><small>Sucht im Web, wenn nötig</small></span><em>AKTIV</em></button><button class="mode" data-mode="fast"><span><strong>Schnell</strong><small>Ohne Websuche</small></span><em>BEREIT</em></button><button class="mode" data-mode="deep"><span><strong>Gründlich</strong><small>Denkt länger nach</small></span><em>BEREIT</em></button></div></section>
+  <section class="panel block"><h2>SYSTEMSTATUS</h2><div class="row"><span>Oberfläche</span><b>Online</b></div><div class="row"><span>KI-Backend</span><b>Claude</b></div><div class="row"><span>Mikrofon</span><b id="micState">Bereit</b></div><div class="row"><span>Gespräch</span><b id="turns">0</b></div></section>
+  <section class="panel block"><h2>SCHNELLBEFEHLE</h2><div class="shortcuts">
+   <button data-q="Stelle dich kurz vor.">› Vorstellen</button><button data-q="Erkläre mir ein Technikthema.">› Technik-Briefing</button><button data-q="Hilf mir, meinen Tag zu planen.">› Tagesplanung</button><button data-q="Was kannst du für mich tun?">› Fähigkeiten</button>
+  </div></section>
+ </aside>
+ <section class="panel chat">
+  <div class="chathead"><strong>GESPRÄCHSKANAL</strong><span id="time">--:--:--</span></div>
+  <div class="messages" id="messages"><div class="welcome" id="welcome"><div class="glyph">◈</div><h2>Guten Tag. A.F.A. ist bereit.</h2><p>Ich stehe Ihnen zur Verfügung. Sprechen oder schreiben Sie Ihre Anfrage. Beim ersten Mal bitte den Zugriff auf Claude erlauben.</p></div></div>
+  <div class="composer"><button class="ghost" id="cameraBtn" title="Kamera öffnen" aria-label="Kamera öffnen">📷</button><button class="ghost" id="mic" title="Spracheingabe starten" aria-label="Spracheingabe">🎙</button><input id="prompt" placeholder="Wie kann ich Ihnen helfen?" autocomplete="off"><button class="send" id="send">Senden ↗</button></div>
+ </section>
+</main>
+<div class="cameraModal" id="micModal" aria-hidden="true">
+ <div class="cameraCard panel">
+  <div class="cameraTop"><strong>MIKROFON</strong></div>
+  <p style="padding:16px;line-height:1.5">A.F.A. braucht Zugriff auf das Mikrofon, um gesprochene Fragen zu Text zu machen. Dein Browser fragt dich gleich danach — ohne diese Erlaubnis kann A.F.A. nicht zuhören. Es wird nichts aufgezeichnet oder gespeichert, außer du sprichst gerade eine Frage ein.</p>
+  <div class="row" style="padding:0 16px 16px;gap:8px"><button class="send" id="micAllow">Verstanden, weiter</button><button class="ghost" id="micCancel">Abbrechen</button></div>
+ </div>
+</div>
+<div class="cameraModal" id="cameraModal" aria-hidden="true">
+ <div class="cameraCard panel">
+  <div class="cameraTop"><strong>A.F.A. VISION</strong><button class="ghost" id="closeCamera">Schließen ✕</button></div>
+  <div style="position:relative"><video id="cameraVideo" autoplay playsinline muted style="height:60vh;object-fit:cover"></video><div id="holo" hidden></div></div>
+  <div class="cameraActions"><button class="send" id="holoMic">🎙 Mit A.F.A. sprechen</button></div>
+  <canvas id="cameraCanvas" hidden></canvas>
+  <div class="cameraActions"><button class="send" id="capture">Bild aufnehmen</button><button class="ghost" id="switchCamera">Kamera wechseln</button></div>
+  <p id="cameraHint">Die Kamera startet erst nach deiner Zustimmung. Nur ein aufgenommenes Bild wird an die KI gesendet.</p>
+  <img id="snapshot" alt="Aufgenommenes Kamerabild" hidden>
+ </div>
+</div>
+<footer class="foot"><span> A.F.A. · Prototyp 0.3 · Responsive UI</span><strong>Cloud-KI: Claude</strong><span id="device">Gerät wird erkannt …</span></footer>
+</div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);let count=0,mode='auto',voice=true,busy=false,dic=null,dicOn=false;const hist=[];
+const device=/iPhone|iPad|iPod/i.test(navigator.userAgent)?'iPhone / iPad':/Android/i.test(navigator.userAgent)?'Android':/Windows/i.test(navigator.userAgent)?'Windows-PC':'Browser';
+$('device').textContent=device;
+function toast(t){const n=document.createElement('div');n.className='toast';n.textContent=t;document.body.append(n);setTimeout(()=>n.remove(),2600)}
+function add(text,role){$('welcome').style.display='none';const box=document.createElement('div');box.className='message '+role;const who=document.createElement('div');who.className='who';who.textContent=role==='user'?'SIE':'A.F.A.';const body=document.createElement('div');body.textContent=text;box.append(who,body);$('messages').append(box);$('messages').scrollTop=$('messages').scrollHeight}
+let warned=false,primed=false;
+function noVoice(){if(!warned){warned=true;toast('Sprachausgabe wird von diesem Gerät nicht unterstützt.')}}
+document.addEventListener('click',()=>{if(primed||!window.speechSynthesis)return;primed=true;speechSynthesis.speak(new SpeechSynthesisUtterance(' '))},true);
+function speak(t){if(!voice)return;if(!window.speechSynthesis)return noVoice();speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';const voices=speechSynthesis.getVoices();const v=voices.find(x=>/^de[-_]DE/i.test(x.lang));if(v)u.voice=v;u.rate=.98;u.pitch=.9;u.onerror=e=>{if(e.error!=='canceled'&&e.error!=='interrupted')noVoice()};speechSynthesis.speak(u)}
+async function blobToDataUrl(blob){return await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(blob)})}
+async function ask(q,image){
+ if(busy){toast('Bitte warten, ich antworte noch.');return}
+ busy=true;add(q,'user');$('turns').textContent=++count;$('orb').classList.add('thinking');$('coreStatus').textContent='Analysiere Anfrage …';$('send').disabled=true;
+ add('…','assistant');const out=$('messages').lastChild.lastChild;
+ try{
+  const payload={message:q,history:hist.slice(-12),mode};
+  if(image)payload.image=await blobToDataUrl(image);
+  const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+  const data=await response.json();if(!response.ok)throw new Error(data.error||'Backend nicht erreichbar');
+  out.textContent=data.text||'Ich habe leider keine Antwort erhalten.';
+  hist.push({role:'user',content:q},{role:'assistant',content:out.textContent});speak(out.textContent);
+ }catch(e){out.textContent=e.message==='Failed to fetch'?'A.F.A.-KI ist noch nicht verbunden. Der Server benötigt eine sichere KI-Konfiguration.':(e.message||'Verbindung fehlgeschlagen. Bitte später erneut versuchen.');}
+ busy=false;$('orb').classList.remove('thinking');$('coreStatus').textContent='Alle Systeme bereit';$('send').disabled=false}
+function send(){const q=$('prompt').value.trim();if(!q||busy)return;$('prompt').value='';ask(q)}
+$('send').addEventListener('click',send);$('prompt').addEventListener('keydown',e=>{if(e.key==='Enter')send()});
+document.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>{$('prompt').value=b.dataset.q;send()}));
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;document.querySelectorAll('[data-mode]').forEach(x=>{x.classList.toggle('active',x===b);x.querySelector('em').textContent=x===b?'AKTIV':'BEREIT'});toast('Modus: '+b.querySelector('strong').textContent)}));
+$('voiceToggle').addEventListener('click',()=>{voice=!voice;$('voiceToggle').textContent='◖)) Stimme: '+(voice?'AN':'AUS');if(!voice&&'speechSynthesis'in window)speechSynthesis.cancel()});
+// Sprachsteuerung: bevorzugt die Claude-Diktierfunktion, sonst Web Speech API des Browsers.
+let recognition=null, speechApi=false;
+const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SpeechRecognition){
+ speechApi=true;recognition=new SpeechRecognition();recognition.lang='de-DE';recognition.continuous=false;recognition.interimResults=true;
+ recognition.onstart=()=>{dicOn=true;$('micState').textContent='Hört zu …';$('mic').textContent='■';$('coreStatus').textContent='Ich höre zu …';$('orb').classList.add('thinking')};
+ recognition.onresult=e=>{let interim='',finalText='';for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)finalText+=t;else interim+=t}if(interim)$('prompt').value=interim;if(finalText)$('prompt').value=finalText};
+ recognition.onerror=e=>{if(e.error!=='aborted'&&e.error!=='no-speech')toast('Mikrofonfehler: '+e.error+'. Prüfe die Browser-Berechtigung.');};
+ recognition.onend=()=>{const text=$('prompt').value.trim();dicOn=false;$('micState').textContent='Bereit';$('mic').textContent='🎙';$('coreStatus').textContent='Alle Systeme bereit';$('orb').classList.remove('thinking');if(text&&!busy)send()};
+}
+// Native Web Speech API, sofern vom iPhone-Browser unterstützt.
+let micExplained=false;
+function startMic(){
+ if(dic){if(dicOn)dic.stop().catch(()=>{});else dic.start().catch(()=>toast('Mikrofonzugriff nicht möglich. Bitte Browser-Berechtigung prüfen.'));return}
+ if(recognition){if(dicOn){recognition.stop();return}try{recognition.start()}catch(e){toast('Mikrofon konnte nicht gestartet werden. Bitte kurz warten und erneut versuchen.')}return}
+ toast('Spracherkennung ist hier nicht verfügbar. Nutze das Mikrofon auf der iPhone-Tastatur oder öffne A.F.A. in Safari.');
+}
+$('mic').addEventListener('click',()=>{
+ if(dicOn){startMic();return}
+ if(micExplained){startMic();return}
+ micExplained=true;$('micModal').classList.add('open');$('micModal').setAttribute('aria-hidden','false')});
+$('micAllow').addEventListener('click',()=>{$('micModal').classList.remove('open');$('micModal').setAttribute('aria-hidden','true');startMic()});
+$('micCancel').addEventListener('click',()=>{$('micModal').classList.remove('open');$('micModal').setAttribute('aria-hidden','true');micExplained=false});
+
+let cameraStream=null,facing='environment',lastSnapshot='';
+async function openCamera(){
+ $('cameraModal').classList.add('open');$('cameraModal').setAttribute('aria-hidden','false');
+ $('cameraHint').textContent='Bitte erlaube den Kamerazugriff in deinem Browser.';
+ try{
+  if(!navigator.mediaDevices?.getUserMedia)throw new Error('unsupported');
+  cameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing},audio:false});
+  $('cameraVideo').srcObject=cameraStream;$('cameraHint').textContent='Kamera aktiv. Das Livebild wird nicht automatisch übertragen.';
+ }catch(e){$('cameraHint').textContent='Kamera nicht verfügbar. Prüfe HTTPS bzw. die Browser-Berechtigung und ob eine Kamera angeschlossen ist.';toast('Kamerazugriff nicht möglich.')}
+}
+function closeCamera(){
+ if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null}
+ $('cameraVideo').srcObject=null;$('cameraModal').classList.remove('open');$('cameraModal').setAttribute('aria-hidden','true');
+}
+$('cameraBtn').addEventListener('click',openCamera);
+$('holoMic').addEventListener('click',()=>$('mic').click());
+$('closeCamera').addEventListener('click',closeCamera);
+$('cameraModal').addEventListener('click',e=>{if(e.target===$('cameraModal'))closeCamera()});
+$('capture').addEventListener('click',()=>{
+ const v=$('cameraVideo');if(!cameraStream||!v.videoWidth){toast('Bitte zuerst die Kamera aktivieren.');return}
+ const c=$('cameraCanvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);
+ lastSnapshot=c.toDataURL('image/jpeg',.82);$('snapshot').src=lastSnapshot;$('snapshot').hidden=false;
+ $('cameraHint').textContent='Bild aufgenommen. Es wird zur Analyse an Claude gesendet.';
+ c.toBlob(b=>{closeCamera();ask($('prompt').value.trim()||'Was siehst du auf diesem Bild?',b);$('prompt').value=''},'image/jpeg',.82);
+});
+$('switchCamera').addEventListener('click',async()=>{
+ facing=facing==='environment'?'user':'environment';
+ if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null}
+ await openCamera();
+});
+
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))}
+function tick(){$('time').textContent=new Intl.DateTimeFormat('de-DE',{hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(new Date())}tick();setInterval(tick,1000);
+})();
+</script>
+</body></html>
