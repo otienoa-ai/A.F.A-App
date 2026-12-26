@@ -1,1 +1,1 @@
-npm install dotenv
+pip install -U google-genai
